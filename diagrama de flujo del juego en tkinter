@@ -1,0 +1,176 @@
+import tkinter as tk
+from tkinter import font
+import random
+
+# Configuración de la ventana principal
+root = tk.Tk()
+root.title("🎮 Piedra, Papel o Tijera")
+root.geometry("600x700")
+root.configure(bg="#4682B4")
+root.resizable(False, False)
+
+# Variables del juego
+player_score = 0
+computer_score = 0
+
+# Opciones
+choices = {
+    1: "✊",  # Piedra
+    2: "✋",  # Papel
+    3: "✌️"   # Tijera
+}
+
+choice_names = {
+    1: "PIEDRA",
+    2: "PAPEL",
+    3: "TIJERA"
+}
+
+def determine_winner(player, computer):
+    if player == computer:
+        return "¡EMPATE!", "yellow"
+    elif (player == 1 and computer == 3) or \
+         (player == 2 and computer == 1) or \
+         (player == 3 and computer == 2):
+        return "¡GANASTE! 🎉", "green"
+    else:
+        return "¡PERDISTE! 😢", "red"
+
+def play_game(player_choice):
+    global player_score, computer_score
+    
+    # Computadora elige
+    computer_choice = random.randint(1, 3)
+    
+    # Mostrar elecciones
+    player_emoji_label.config(text=choices[player_choice], font=("Arial", 80))
+    player_name_label.config(text=choice_names[player_choice])
+    
+    computer_emoji_label.config(text=choices[computer_choice], font=("Arial", 80))
+    computer_name_label.config(text=choice_names[computer_choice])
+    
+    # Determinar ganador
+    result_text, result_color = determine_winner(player_choice, computer_choice)
+    result_label.config(text=result_text, fg=result_color)
+    
+    # Actualizar puntaje
+    if result_text == "¡GANASTE! 🎉":
+        player_score += 1
+    elif result_text == "¡PERDISTE! 😢":
+        computer_score += 1
+    
+    score_label.config(text=f"TÚ: {player_score}  |  COMPU: {computer_score}")
+    
+    # Mostrar resultado y ocultar botones de elección
+    result_frame.pack(pady=20)
+    choice_frame.pack_forget()
+    play_again_button.pack(pady=10)
+
+def reset_game():
+    # Limpiar resultado
+    player_emoji_label.config(text="❓")
+    player_name_label.config(text="")
+    computer_emoji_label.config(text="❓")
+    computer_name_label.config(text="")
+    result_label.config(text="")
+    
+    # Mostrar botones de elección
+    result_frame.pack_forget()
+    play_again_button.pack_forget()
+    choice_frame.pack(pady=30)
+
+# Fuentes personalizadas
+title_font = font.Font(family="Arial", size=28, weight="bold")
+score_font = font.Font(family="Arial", size=20, weight="bold")
+button_font = font.Font(family="Arial", size=16, weight="bold")
+label_font = font.Font(family="Arial", size=16)
+
+# Título
+title_label = tk.Label(root, text="PIEDRA, PAPEL O TIJERA", 
+                        font=title_font, bg="#4682B4", fg="white")
+title_label.pack(pady=20)
+
+# Marcador
+score_label = tk.Label(root, text=f"TÚ: {player_score}  |  COMPU: {computer_score}",
+                       font=score_font, bg="#4682B4", fg="yellow")
+score_label.pack(pady=10)
+
+# Frame de instrucciones
+instruction_label = tk.Label(root, text="Elige tu jugada:", 
+                            font=label_font, bg="#4682B4", fg="white")
+instruction_label.pack(pady=10)
+
+# Frame de botones de elección
+choice_frame = tk.Frame(root, bg="#4682B4")
+choice_frame.pack(pady=30)
+
+button1 = tk.Button(choice_frame, text="✊\nPIEDRA", font=button_font,
+                   width=10, height=4, bg="#FFD700", fg="black",
+                   command=lambda: play_game(1), cursor="hand2")
+button1.grid(row=0, column=0, padx=10)
+
+button2 = tk.Button(choice_frame, text="✋\nPAPEL", font=button_font,
+                   width=10, height=4, bg="#FFD700", fg="black",
+                   command=lambda: play_game(2), cursor="hand2")
+button2.grid(row=0, column=1, padx=10)
+
+button3 = tk.Button(choice_frame, text="✌️\nTIJERA", font=button_font,
+                   width=10, height=4, bg="#FFD700", fg="black",
+                   command=lambda: play_game(3), cursor="hand2")
+button3.grid(row=0, column=2, padx=10)
+
+# Frame de resultado
+result_frame = tk.Frame(root, bg="#4682B4")
+
+# Labels de jugadores
+player_frame = tk.Frame(result_frame, bg="#4682B4")
+player_frame.grid(row=0, column=0, padx=40)
+
+player_label = tk.Label(player_frame, text="TÚ", font=label_font, 
+                       bg="#4682B4", fg="white")
+player_label.pack()
+
+player_emoji_label = tk.Label(player_frame, text="❓", font=("Arial", 80),
+                             bg="#4682B4", fg="white")
+player_emoji_label.pack()
+
+player_name_label = tk.Label(player_frame, text="", font=score_font,
+                            bg="#4682B4", fg="white")
+player_name_label.pack()
+
+# VS
+vs_label = tk.Label(result_frame, text="VS", font=("Arial", 30, "bold"),
+                   bg="#4682B4", fg="yellow")
+vs_label.grid(row=0, column=1, padx=20)
+
+# Computadora
+computer_frame = tk.Frame(result_frame, bg="#4682B4")
+computer_frame.grid(row=0, column=2, padx=40)
+
+computer_label = tk.Label(computer_frame, text="COMPU", font=label_font,
+                         bg="#4682B4", fg="white")
+computer_label.pack()
+
+computer_emoji_label = tk.Label(computer_frame, text="❓", font=("Arial", 80),
+                               bg="#4682B4", fg="white")
+computer_emoji_label.pack()
+
+computer_name_label = tk.Label(computer_frame, text="", font=score_font,
+                              bg="#4682B4", fg="white")
+computer_name_label.pack()
+
+# Resultado
+result_label = tk.Label(root, text="", font=("Arial", 32, "bold"),
+                       bg="#4682B4")
+
+# Botón de jugar de nuevo
+play_again_button = tk.Button(root, text="JUGAR DE NUEVO", 
+                             font=button_font, width=20, height=2,
+                             bg="#32CD32", fg="white",
+                             command=reset_game, cursor="hand2")
+
+# Iniciar con la pantalla de elección
+choice_frame.pack(pady=30)
+
+# Iniciar la aplicación
+root.mainloop()
