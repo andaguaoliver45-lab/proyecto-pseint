@@ -8,7 +8,7 @@ Primer Semestre - Diciembre, 20, 2025
 Juego clásico de Piedra, Papel o Tijera con interfaz gráfica en Python usando Tkinter. Juega contra la computadora y acumula puntos.
 
 ## Requisitos
-- Python 3.x (con pygame incluido)
+- Python 3.x (ktinker incluido)
 
 ## Cómo ejecutar
 
